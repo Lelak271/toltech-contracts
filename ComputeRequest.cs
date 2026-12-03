@@ -56,15 +56,17 @@ namespace Toltech.Solver.Contracts
         public double InflX { get; set; }
         public double InflY { get; set; }
         public double InflZ { get; set; }
+        public double Infl { get; set; }
 
     }
 
     /// <summary>
-    /// Represents the results of a solving operation.
+    /// Represents the results of a solving operation for one requirement.
     /// </summary>
     public sealed class SolveResults
     {
         public List<DecompositionResults> Details { get; init; } = new();
+        public DecompositionResults Requirement { get; init; } = new();
     }
 
 
@@ -133,22 +135,8 @@ namespace Toltech.Solver.Contracts
         public double CoordV { get; init; }
         public double CoordW { get; init; }
 
-        public string? NameTolOri { get; init; }
-        public string? NameTolExtre { get; init; }
-
-        public string? Description1 { get; init; }
-        public string? Description2 { get; init; }
-
-        public string? Commentaire { get; init; }
-
-        public double Tol1 { get; init; }
-        public double Tol2 { get; init; }
-
         public int IdTol1 { get; init; }
         public int IdTol2 { get; init; }
-
-        public bool CheckBox1 { get; init; }
-        public bool CheckBox2 { get; init; }
 
         public int? PartReq1Id { get; init; }
         public int? PartReq2Id { get; init; }
@@ -160,14 +148,6 @@ namespace Toltech.Solver.Contracts
     public sealed class ComputePart
     {
         public int Id { get; init; }
-
-        public string? NamePart { get; init; }
-
-        public double MasseVol { get; init; }
-
-        public byte[]? ImagePart { get; init; }
-
-        public string? Comment { get; init; }
 
         public bool IsFixed { get; init; }
 
